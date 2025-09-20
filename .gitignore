@@ -348,3 +348,12 @@ FodyWeavers.xsd
 *.sqlite
 *.sqlite3
 MoodPlaylist.db
+
+# Media uploads directory
+wwwroot/uploads/
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+MoodPlaylist.db

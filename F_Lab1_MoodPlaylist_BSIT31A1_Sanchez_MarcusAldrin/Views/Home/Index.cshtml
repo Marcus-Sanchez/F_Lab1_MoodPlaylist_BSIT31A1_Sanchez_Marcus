@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+            <h1 class="display-4">🎵 Welcome to MoodPlaylist</h1>
+            <p class="lead">Create and organize your favorite YouTube songs by mood. Build the perfect playlist for every moment!</p>
+            <hr class="my-4">
+            <p>Get started by adding some songs or creating your first playlist.</p>
+            <a class="btn btn-light btn-lg" asp-controller="Song" asp-action="Create" role="button">Add Your First Song</a>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Row -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">📊 Total Songs</div>
+            <div class="card-body">
+                <h4 class="card-title">@ViewBag.SongCount</h4>
+                <p class="card-text">Songs in your library</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">📜 Total Playlists</div>
+            <div class="card-body">
+                <h4 class="card-title">@ViewBag.PlaylistCount</h4>
+                <p class="card-text">Playlists created</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">😊 Moods Available</div>
+            <div class="card-body">
+                <h4 class="card-title">@ViewBag.MoodCount</h4>
+                <p class="card-text">Different mood categories</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Moods Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h3>🎭 Browse by Mood</h3>
+        <div class="row">
+            @if (ViewBag.Moods != null)
+            {
+                @foreach (var mood in ViewBag.Moods)
+                {
+                    <div class="col-md-2 col-sm-4 col-6 mb-3">
+                        <a href="@Url.Action("Index", "Song", new { moodId = mood.Id })" class="text-decoration-none">
+                            <div class="card h-100 text-center" style="border-left: 4px solid @mood.ColorCode;">
+                                <div class="card-body">
+                                    <h5 class="card-title" style="color: @mood.ColorCode;">@mood.Name</h5>
+                                    <p class="card-text small">@mood.Description</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Recent Songs Section -->
+@if (ViewBag.RecentSongs != null && ((IEnumerable<dynamic>)ViewBag.RecentSongs).Any())
+{
+    <div class="row">
+        <div class="col-12">
+            <h3>🕒 Recently Added Songs</h3>
+            <div class="row">
+                @foreach (var song in ViewBag.RecentSongs)
+                {
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">@song.Title</h6>
+                                @if (!string.IsNullOrEmpty(song.Artist))
+                                {
+                                    <p class="card-text text-muted small">by @song.Artist</p>
+                                }
+                                @if (song.Mood != null)
+                                {
+                                    <span class="badge" style="background-color: @song.Mood.ColorCode;">@song.Mood.Name</span>
+                                }
+                                <div class="mt-2">
+                                    <a href="@song.YouTubeUrl" target="_blank" class="btn btn-sm btn-outline-danger">▶️ Watch</a>
+                                    <a href="@Url.Action("Details", "Song", new { id = song.Id })" class="btn btn-sm btn-outline-primary">Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="text-center">
+                <a href="@Url.Action("Index", "Song")" class="btn btn-primary">View All Songs</a>
+            </div>
+        </div>
+    </div>
+}

@@ -1,152 +1,167 @@
-# 🎵 Mood Playlist Generator
+# 🎵 MoodPlaylist - YouTube Song Organizer by Mood
 
-A .NET Core MVC application that helps you organize your favorite YouTube songs by mood and generate randomized playlists.
+A Spotify-like playlist application that allows users to create and organize YouTube songs by mood categories.
 
-## Features
+## 📋 Assignment Details
 
-### 🔐 **Authentication**
-- User registration and login
-- Secure password hashing with BCrypt
-- Password reset functionality
-- Session-based authentication
+**Course:** IT Elective 2  
+**Assignment:** PF_LAB1  
+**Student:** Marcus Aldrin Sanchez  
+**Section:** BSIT31A1  
 
-### 🎵 **Song Management**
-- Add YouTube songs with title and artist
-- Multi-mood tagging (Happy, Sad, Relaxed, Energetic, Romantic, Focus)
-- Search and filter songs
-- Edit and delete your songs
+## 🏗️ Project Structure
 
-### 🎧 **Playlist Generation**
-- Generate random playlists based on mood
-- Customizable playlist size (1-50 songs)
-- Custom playlist naming
-- View and manage generated playlists
+This project follows a clean architecture pattern with separate concerns:
 
-### 📊 **Dashboard**
-- Overview of your music library
-- Recent songs and playlists
-- Mood-based statistics
-- Quick access to main features
+### Projects
+- **F_Lab1_MoodPlaylist_BSIT31A1_Sanchez_MarcusAldrin** (Main Web Application)
+- **MoodPlaylist.SQLite.Repository** (Data Access Layer)
+- **MoodPlaylist.SQLite.Services** (Business Logic Layer)
 
-## Technology Stack
+### Architecture Pattern
+- Repository Pattern with Generic Repository
+- Dependency Injection
+- Entity Framework Core with SQLite
+- ASP.NET Core MVC
 
-- **Backend**: ASP.NET Core MVC (.NET 9.0)
-- **Database**: SQLite with Entity Framework Core
-- **Authentication**: Cookie-based authentication
-- **Password Security**: BCrypt.Net
-- **Frontend**: Bootstrap 5, Razor Views
-- **Architecture**: MVC with Service Layer pattern
+## ✨ Features
 
-## Database Schema
+### 🎭 Mood Categories
+- **Happy** - Uplifting and joyful songs
+- **Sad** - Melancholic and emotional songs  
+- **Energetic** - High-energy and motivational songs
+- **Relaxed** - Calm and soothing songs
+- **Romantic** - Love songs and romantic ballads
 
-### Core Models
-- **User**: Authentication and profile data
-- **Song**: YouTube URL, title, artist, user association
-- **Mood**: Predefined mood categories with colors
-- **Playlist**: Generated playlists with metadata
-- **SongMood**: Many-to-many relationship for song mood tagging
-- **PlaylistSong**: Many-to-many relationship for playlist composition
+### 🎵 Song Management
+- Add YouTube songs with URLs
+- Categorize by mood
+- Search functionality
+- YouTube URL validation
+- Recent songs tracking
 
-### Seed Data
-6 pre-configured moods:
-- 😊 Happy (Gold)
-- 😢 Sad (Royal Blue)
-- 😌 Relaxed (Light Green)
-- ⚡ Energetic (Tomato)
-- 💕 Romantic (Hot Pink)
-- 🎯 Focus (Medium Slate Blue)
+### 📜 Playlist Management
+- Create custom playlists
+- Add/remove songs from playlists
+- Mood-based playlist categorization
+- Public/Private playlist settings
+- Playlist ordering and management
 
-## Getting Started
+### 🖥️ User Interface
+- Modern Bootstrap 5 UI
+- Responsive design
+- Mood-based color coding
+- Dashboard with statistics
+- Easy navigation between features
+
+## 🛠️ Technology Stack
+
+- **Backend:** ASP.NET Core 8.0 MVC
+- **Database:** SQLite with Entity Framework Core
+- **Frontend:** Bootstrap 5, HTML5, CSS3
+- **Pattern:** Repository Pattern with Services
+- **Architecture:** Clean Architecture principles
+
+## 📁 Database Schema
+
+### Models
+- **Mood** - Mood categories with color coding
+- **Song** - YouTube songs with metadata  
+- **Playlist** - Song collections
+- **PlaylistSong** - Many-to-many relationship with ordering
+
+### Relationships
+- Songs can have one Mood (optional)
+- Playlists can have one Mood (optional)
+- Playlists contain multiple Songs through PlaylistSong junction table
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- .NET 9.0 SDK
+- .NET 8.0 SDK
 - Visual Studio 2022 or VS Code
 
-### Installation
+### Running the Application
 
-1. Clone the repository
-```bash
-git clone https://github.com/despicable-Nin/PF_Lab1.git
-cd MoodPlaylistGenerator
-```
+1. **Clone the repository:**
+   ```bash
+   git clone [repository-url]
+   cd F_Lab1_MoodPlaylist_BSIT31A1_Sanchez_MarcusAldrin
+   ```
 
-2. Restore packages
-```bash
-dotnet restore
-```
+2. **Restore packages:**
+   ```bash
+   dotnet restore
+   ```
 
-3. Apply database migrations
-```bash
-dotnet ef database update
-```
+3. **Update database:**
+   ```bash
+   dotnet ef database update --project MoodPlaylist.SQLite.Repository --startup-project F_Lab1_MoodPlaylist_BSIT31A1_Sanchez_MarcusAldrin
+   ```
 
-4. Run the application
-```bash
-dotnet run
-```
+4. **Run the application:**
+   ```bash
+   dotnet run --project F_Lab1_MoodPlaylist_BSIT31A1_Sanchez_MarcusAldrin
+   ```
 
-5. Open your browser to `https://localhost:5001` or `http://localhost:5000`
+5. **Open browser to:** `http://localhost:5052`
 
-### Usage
+## 📊 Dashboard Features
 
-1. **Register/Login**: Create an account or sign in
-2. **Add Songs**: Add your favorite YouTube songs and tag them with moods
-3. **Generate Playlists**: Select a mood and generate a randomized playlist
-4. **Manage**: View, edit, and delete your songs and playlists
+- **Statistics Cards:** View total songs, playlists, and available moods
+- **Mood Browser:** Quick access to songs by mood category
+- **Recent Songs:** Display of recently added songs
+- **Quick Actions:** Easy access to create new songs and playlists
 
-## Project Structure
+## 🎯 Assignment Requirements Completed
 
-```
-MoodPlaylistGenerator/
-├── Controllers/           # MVC Controllers
-│   ├── AccountController.cs
-│   ├── HomeController.cs
-│   ├── PlaylistsController.cs
-│   ├── SongsController.cs
-│   └── TestController.cs
-├── Data/                 # Database Context
-│   └── ApplicationDbContext.cs
-├── Models/               # Domain Models
-│   ├── Mood.cs
-│   ├── Playlist.cs
-│   ├── Song.cs
-│   └── User.cs
-├── Services/             # Business Logic
-│   ├── AuthService.cs
-│   ├── PlaylistService.cs
-│   └── SongService.cs
-├── ViewModels/           # View Models
-├── Views/                # Razor Views
-├── wwwroot/              # Static files
-└── Migrations/           # EF Core Migrations
-```
+✅ **Repository Project:** MoodPlaylist.SQLite.Repository  
+✅ **Services Project:** MoodPlaylist.SQLite.Services  
+✅ **Models Transfer:** All models moved to Repository project (except ErrorModel)  
+✅ **Services Transfer:** All services moved to Services project  
+✅ **Missing Pages:** All CRUD operations implemented  
+✅ **YouTube Integration:** URL validation and linking  
+✅ **Mood Tagging:** Complete mood system implementation  
+✅ **Repository Pattern:** Proper naming convention followed  
+✅ **Git Repository:** Initialized with development branch  
+✅ **Individual Work:** Personalized with unique styling and features  
 
-## API Endpoints (Testing)
+## 🌟 Additional Features
 
-For backend testing, use these endpoints:
-- `GET /api/test/status` - Check if backend is running
-- `GET /api/test/moods` - Get all available moods
-- `POST /api/test/test-user` - Create test user
-- `POST /api/test/test-song` - Create test song
-- `POST /api/test/test-playlist` - Generate test playlist
-- `GET /api/test/database-info` - Database statistics
+- **YouTube URL Validation:** Ensures valid YouTube links
+- **Search Functionality:** Find songs by title or artist
+- **Mood-based Filtering:** Filter songs and playlists by mood
+- **Responsive Design:** Works on desktop and mobile
+- **Color-coded Moods:** Visual mood identification
+- **Success/Error Notifications:** User-friendly feedback
+- **Clean UI:** Professional Spotify-like design
 
-## Development Notes
+## 🔧 Development
 
-- Built with 3-hour development constraint in mind
-- Follows MVC pattern with service layer separation
-- Uses Entity Framework Core with SQLite for lightweight deployment
-- Responsive Bootstrap UI
-- User data isolation (all operations are user-specific)
+### Adding New Moods
+1. Use Entity Framework migrations to add new mood data
+2. Moods are automatically seeded with default categories
 
-## Future Enhancements
+### Adding New Features
+1. Create models in Repository project
+2. Add repository interfaces and implementations
+3. Create service interfaces and implementations
+4. Add controllers and views in main project
+5. Update dependency injection in Program.cs
 
-- YouTube API integration for automatic metadata
-- Spotify integration
-- Social features (sharing playlists)
-- Advanced mood analytics
-- Mobile app companion
+## 📝 Notes
 
-## License
+- The application uses SQLite for easy development and deployment
+- All YouTube URLs are validated before saving
+- The development branch contains the latest features
+- Following clean architecture principles for maintainability
+- Comprehensive error handling and user feedback
 
-This project is for educational/lab purposes.
+## 🎉 Conclusion
+
+This MoodPlaylist application demonstrates a complete ASP.NET Core MVC application with proper architecture, clean code practices, and modern UI design. It successfully implements all assignment requirements while providing a great user experience for organizing YouTube music by mood.
+
+---
+**Developed by:** Marcus Aldrin Sanchez  
+**Section:** BSIT31A1  
+**Course:** IT Elective 2
